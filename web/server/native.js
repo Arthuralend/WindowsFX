@@ -1,4 +1,4 @@
-/* Monomach: серверная реализация моста FXNative для рабочего стола.
+/* WindowsFX: серверная реализация моста FXNative для рабочего стола.
    Пути вида /disk/… — личный диск пользователя; /cloud/<id>/… — подключённые облачные диски. */
 'use strict';
 const path = require('path');
@@ -150,7 +150,7 @@ function macVolumes() {
 
 /** Методы моста; каждый получает UserSpace и аргументы как в Android */
 const API = {
-  info: s => ({ version: s.ctx.version, model: 'Monomach', web: true, android: '', sdk: 0, lang: 'ru', user: s.user.login }),
+  info: s => ({ version: s.ctx.version, model: 'WindowsFX', web: true, android: '', sdk: 0, lang: 'ru', user: s.user.login }),
   hasAccess: () => true,
   requestAccess: () => true,
   roots: s => s.roots(),

@@ -32,7 +32,7 @@ const DeskWidgets = (() => {
   }
 
   function place(el, cfg) {
-    const W = innerWidth, H = innerHeight - 64;
+    const W = innerWidth, H = innerHeight - 48;
     const w = clamp(cfg.w || 300, 220, W - 20);
     el.style.width = w + 'px';
     if (cfg.h) el.style.height = clamp(cfg.h, 160, H - 20) + 'px';

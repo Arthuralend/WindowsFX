@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Monomach: вход через Windows App (RDP). Запускается из install.sh с ключом --rdp (от root).
+# WindowsFX: вход через Windows App (RDP). Запускается из install.sh с ключом --rdp (от root).
 #   xrdp (порт 3389) → пароль проверяет сайт (PAM → rdp-auth.js) → в сеансе Chromium во весь экран
 #   с рабочим столом пользователя. Учётные записи Linux создаёт rdp-sync.js по списку с сайта.
 # Переменные: DOMAIN, IPMODE (0/1), APP (/opt/monomach), DATA, ENVF — их передаёт install.sh.
@@ -58,11 +58,11 @@ NODE=$(command -v node)
 getent group monomach-rdp >/dev/null || groupadd --system monomach-rdp
 mkdir -p /home/monomach-rdp && chmod 711 /home/monomach-rdp
 
-# PAM: вход в xrdp — только пользователи Monomach, пароль проверяет сайт
+# PAM: вход в xrdp — только пользователи WindowsFX, пароль проверяет сайт
 [ -f /etc/pam.d/xrdp-sesman.orig ] || cp /etc/pam.d/xrdp-sesman /etc/pam.d/xrdp-sesman.orig 2>/dev/null || true
 cat > /etc/pam.d/xrdp-sesman <<EOF
 #%PAM-1.0
-# Monomach: вход через Windows App. Имя и пароль проверяет сайт (rdp-auth.js); пароли в Linux не хранятся.
+# WindowsFX: вход через Windows App. Имя и пароль проверяет сайт (rdp-auth.js); пароли в Linux не хранятся.
 auth     requisite  pam_succeed_if.so user ingroup monomach-rdp quiet
 auth     required   pam_exec.so expose_authtok quiet type=auth $NODE $R/rdp-auth.js
 # pam_setcred: модулям выше нечего делать, но стеку нужен хотя бы один успешный ответ
@@ -102,7 +102,7 @@ p = '/etc/xrdp/xrdp.ini'
 t = open(p).read()
 t = setkeys(t, 'Globals', {'port': port, 'security_layer': 'tls', 'crypt_level': 'high', 'ssl_protocols': 'TLSv1.2, TLSv1.3',
     'certificate': '/etc/xrdp/monomach.crt' , 'key_file': '/etc/xrdp/monomach.key', 'autorun': 'Xorg', 'allow_multimon': 'false',
-    'ls_title': 'Monomach', 'ls_top_window_bg_color': '1f1e1d', 'ls_bg_color': 'faf9f5', 'blue': 'd97757', 'grey': 'f0eee6', 'dark_grey': '73726c',
+    'ls_title': 'WindowsFX', 'ls_top_window_bg_color': '14271b', 'ls_bg_color': 'f6f1e6', 'blue': '2f6b3c', 'grey': 'ece6da', 'dark_grey': '6d766e',
     'tcp_keepalive': 'true'})
 t = setkeys(t, 'Channels', {'rdpdr': 'false', 'rdpsnd': 'false', 'drdynvc': 'true', 'cliprdr': 'true', 'rail': 'false', 'xrdpvr': 'false', 'tcutils': 'false'})
 # оставить только сеанс Xorg (Xvnc и прочие убрать из списка на экране входа)
@@ -175,14 +175,14 @@ done
 # Учётные записи Linux: при каждом изменении списка на сайте и раз в 10 минут
 cat > /etc/systemd/system/monomach-rdp-sync.service <<EOF
 [Unit]
-Description=Monomach RDP: учётные записи для входа через Windows App
+Description=WindowsFX RDP: учётные записи для входа через Windows App
 [Service]
 Type=oneshot
 ExecStart=$NODE $R/rdp-sync.js
 EOF
 cat > /etc/systemd/system/monomach-rdp-sync.path <<EOF
 [Unit]
-Description=Monomach RDP: список пользователей изменился
+Description=WindowsFX RDP: список пользователей изменился
 [Path]
 PathChanged=$DATA/rdp/users.json
 [Install]
@@ -190,7 +190,7 @@ WantedBy=multi-user.target
 EOF
 cat > /etc/systemd/system/monomach-rdp-sync.timer <<EOF
 [Unit]
-Description=Monomach RDP: проверка учётных записей
+Description=WindowsFX RDP: проверка учётных записей
 [Timer]
 OnBootSec=1min
 OnUnitActiveSec=10min
@@ -199,14 +199,14 @@ WantedBy=timers.target
 EOF
 cat > /etc/systemd/system/monomach-rdp-cert.service <<EOF
 [Unit]
-Description=Monomach RDP: обновление сертификата
+Description=WindowsFX RDP: обновление сертификата
 [Service]
 Type=oneshot
 ExecStart=/usr/local/sbin/monomach-rdp-cert
 EOF
 cat > /etc/systemd/system/monomach-rdp-cert.timer <<EOF
 [Unit]
-Description=Monomach RDP: обновление сертификата раз в сутки
+Description=WindowsFX RDP: обновление сертификата раз в сутки
 [Timer]
 OnCalendar=daily
 RandomizedDelaySec=1h

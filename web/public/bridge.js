@@ -1,4 +1,4 @@
-/* Monomach: мост рабочего стола в браузере.
+/* WindowsFX: мост рабочего стола в браузере.
    1) Загружает профиль пользователя с сервера в localStorage и отправляет на сервер каждое изменение —
       настройки, рабочий стол, Напоминания, Дела и т. д. сохраняются в учётной записи.
    2) Создаёт window.FXNative: файловые операции выполняет сервер (личный диск и облачные диски). */
@@ -22,7 +22,7 @@
   Object.keys(LS).filter(k => tracked(k)).forEach(k => oRem.call(LS, k));
   for (const [k, v] of Object.entries(prof.data || {})) if (tracked(k)) { try { oSet.call(LS, k, v); } catch (e) { console.warn('profile', k, e); } }
   oSet.call(LS, 'mm.owner', prof.login || '');
-  const LOCAL = !!prof.local; // Monomach для Mac
+  const LOCAL = !!prof.local; // WindowsFX для Mac
   const mac = msg => { try { window.webkit.messageHandlers.monomach.postMessage(msg); return true; } catch { return false; } };
 
   let pend = { set: {}, del: new Set() };
@@ -145,7 +145,7 @@
   // ---------- 3. учётная запись
   window.FXWeb = {
     login: prof.login || '',
-    site: 'Monomach',
+    site: 'WindowsFX',
     local: LOCAL,
     upload,
     flush: () => { flushNow(); },
@@ -158,7 +158,7 @@
       const ri = await fetch('/api/rdp/info', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).catch(() => null);
       if (ri && ri.session) {
         await fetch('/api/rdp/end', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
-        document.body.innerHTML = '<div style="position:fixed;inset:0;display:grid;place-items:center;background:#1f1e1d;color:#faf9f5;font:20px system-ui,sans-serif">Сеанс завершается…</div>';
+        document.body.innerHTML = '<div style="position:fixed;inset:0;display:grid;place-items:center;background:#14271b;color:#f6f1e6;font:20px system-ui,sans-serif">Сеанс завершается…</div>';
         return;
       }
       await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});

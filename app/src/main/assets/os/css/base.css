@@ -1,86 +1,89 @@
 /* ===== Базовые стили, темы, элементы управления ===== */
-/* Оформление в стиле Claude: тёплые нейтральные тона, терракотовый акцент, серифные заголовки */
+/* Оформление WindowsFX в духе Windows 11: зелёный акцент, кремовые и графитовые поверхности */
 :root {
-  --accent: #d97757;
-  --accent-rgb: 217, 119, 87;
+  --accent: #2f6b3c;
+  --accent-rgb: 47, 107, 60;
   --accent-fg: #fff;
-  --accent-text: #e08a6c;
-  --font: "Styrene B", "Inter", system-ui, -apple-system, "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Styrene A", "Inter", system-ui, -apple-system, "Roboto", "Segoe UI", sans-serif;
-  --font-serif: "Tiempos Headline", "Copernicus", "Source Serif 4", "Noto Serif", Georgia, "Times New Roman", serif;
-  --mono: "JetBrains Mono", "Cascadia Mono", "Roboto Mono", "Droid Sans Mono", Consolas, monospace;
-  --r-sm: 8px;
-  --r: 12px;
-  --r-lg: 16px;
-  --r-xl: 22px;
+  --accent-text: #3f8a4f;
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Roboto", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Roboto", "Inter", sans-serif;
+  --font-serif: var(--font-display);
+  --mono: "Cascadia Mono", "Cascadia Code", "JetBrains Mono", "Roboto Mono", "Droid Sans Mono", Consolas, monospace;
+  --r-sm: 4px;
+  --r: 8px;
+  --r-lg: 8px;
+  --r-xl: 12px;
   --ease: cubic-bezier(.2, .9, .25, 1);
   --ease-out: cubic-bezier(.1, .9, .2, 1);
-  --blur: blur(28px) saturate(120%);
-  --claude-clay: #d97757;
-  --claude-clay-deep: #c15f3c;
-  --claude-cream: #faf9f5;
-  --claude-ink: #141413;
+  --blur: blur(40px) saturate(140%);
+  --fx-green: #2f6b3c;
+  --fx-green-deep: #1f4a2b;
+  --fx-sage: #8fae7e;
+  --fx-cream: #f6f1e6;
+  --fx-ink: #17211b;
   font-size: 14px;
 }
 
+/* Тёмная тема: глубокий зелёно-графитовый, как «Слюда» в Windows 11 */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --glass: rgba(38, 38, 36, .82);
-  --glass-strong: rgba(31, 30, 29, .94);
-  --glass-light: rgba(250, 249, 245, .04);
-  --win-bg: rgba(38, 38, 36, .96);
-  --surface: #1f1e1d;
-  --surface-2: #262624;
-  --surface-3: #30302e;
-  --surface-4: #3d3d3a;
-  --card: rgba(250, 249, 245, .035);
-  --card-hover: rgba(250, 249, 245, .065);
-  --fg: #faf9f5;
-  --fg-2: #c2c0b6;
-  --fg-3: #9c9a92;
-  --line: rgba(222, 220, 209, .1);
-  --line-2: rgba(222, 220, 209, .17);
-  --hover: rgba(250, 249, 245, .06);
-  --press: rgba(250, 249, 245, .1);
-  --input: rgba(250, 249, 245, .045);
-  --input-border: rgba(222, 220, 209, .14);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, .25);
-  --shadow: 0 14px 40px rgba(0, 0, 0, .4), 0 2px 6px rgba(0, 0, 0, .2);
-  --shadow-lg: 0 26px 70px rgba(0, 0, 0, .5), 0 4px 14px rgba(0, 0, 0, .25);
-  --edge: inset 0 1px 0 rgba(250, 249, 245, .05), 0 0 0 1px rgba(222, 220, 209, .1);
-  --danger: #e5675a;
-  --success: #7fb069;
-  --warning: #e8a948;
+  --glass: rgba(30, 36, 32, .80);
+  --glass-strong: rgba(28, 33, 30, .94);
+  --glass-light: rgba(255, 255, 255, .04);
+  --win-bg: rgba(32, 38, 34, .97);
+  --surface: #1b201d;
+  --surface-2: #222824;
+  --surface-3: #2a312c;
+  --surface-4: #353d37;
+  --card: rgba(255, 255, 255, .045);
+  --card-hover: rgba(255, 255, 255, .075);
+  --fg: #f3f5f1;
+  --fg-2: #c3cbc3;
+  --fg-3: #8f9a90;
+  --line: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .14);
+  --hover: rgba(255, 255, 255, .06);
+  --press: rgba(255, 255, 255, .1);
+  --input: rgba(255, 255, 255, .055);
+  --input-border: rgba(255, 255, 255, .1);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, .3);
+  --shadow: 0 8px 32px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 32px 64px rgba(0, 0, 0, .55), 0 2px 21px rgba(0, 0, 0, .3);
+  --edge: 0 0 0 1px rgba(255, 255, 255, .07);
+  --danger: #ff6b5e;
+  --success: #6ccb5f;
+  --warning: #fce100;
 }
 
+/* Светлая тема: тёплый кремовый, как на иконках WindowsFX */
 html[data-theme="light"] {
   color-scheme: light;
-  --glass: rgba(245, 244, 237, .86);
-  --glass-strong: rgba(250, 249, 245, .96);
-  --glass-light: rgba(255, 255, 255, .5);
-  --win-bg: rgba(250, 249, 245, .97);
-  --surface: #f5f4ed;
-  --surface-2: #faf9f5;
-  --surface-3: #f0eee6;
-  --surface-4: #e8e6dc;
-  --card: rgba(255, 255, 255, .62);
+  --glass: rgba(246, 242, 233, .84);
+  --glass-strong: rgba(249, 246, 239, .96);
+  --glass-light: rgba(255, 255, 255, .55);
+  --win-bg: rgba(250, 248, 242, .98);
+  --surface: #f3efe6;
+  --surface-2: #faf8f3;
+  --surface-3: #ece6da;
+  --surface-4: #e2dacb;
+  --card: rgba(255, 255, 255, .7);
   --card-hover: rgba(255, 255, 255, .95);
-  --fg: #141413;
-  --fg-2: #3d3d3a;
-  --fg-3: #73726c;
-  --line: rgba(31, 30, 29, .09);
-  --line-2: rgba(31, 30, 29, .16);
-  --hover: rgba(31, 30, 29, .045);
-  --press: rgba(31, 30, 29, .08);
+  --fg: #17211b;
+  --fg-2: #3c463f;
+  --fg-3: #6d766e;
+  --line: rgba(23, 33, 27, .08);
+  --line-2: rgba(23, 33, 27, .15);
+  --hover: rgba(23, 33, 27, .05);
+  --press: rgba(23, 33, 27, .09);
   --input: rgba(255, 255, 255, .85);
-  --input-border: rgba(31, 30, 29, .14);
-  --shadow-sm: 0 2px 8px rgba(60, 50, 30, .07);
-  --shadow: 0 14px 40px rgba(60, 50, 30, .12), 0 2px 6px rgba(60, 50, 30, .06);
-  --shadow-lg: 0 26px 70px rgba(60, 50, 30, .18), 0 4px 14px rgba(60, 50, 30, .08);
-  --edge: inset 0 1px 0 rgba(255, 255, 255, .7), 0 0 0 1px rgba(31, 30, 29, .08);
-  --danger: #c4402f;
-  --success: #4d7c3a;
-  --warning: #b2710f;
+  --input-border: rgba(23, 33, 27, .13);
+  --shadow-sm: 0 2px 6px rgba(30, 40, 30, .08);
+  --shadow: 0 8px 32px rgba(30, 40, 30, .14), 0 2px 6px rgba(30, 40, 30, .06);
+  --shadow-lg: 0 32px 64px rgba(30, 40, 30, .2), 0 2px 21px rgba(30, 40, 30, .1);
+  --edge: 0 0 0 1px rgba(23, 33, 27, .07);
+  --danger: #c42b1c;
+  --success: #0f7b0f;
+  --warning: #9d5d00;
 }
 
 html.no-transparency {

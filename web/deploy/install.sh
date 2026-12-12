@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Monomach.ru — установка на чистый сервер Ubuntu 22.04 / 24.04 (или Debian 12).
+# WindowsFX — установка на чистый сервер Ubuntu 22.04 / 24.04 (или Debian 12).
 # Запуск от root:   curl -fsSL https://raw.githubusercontent.com/Arthuralend/WindowsFX/main/web/deploy/install.sh | bash -s -- monomach.ru
 # Без домена (проверка по IP, без HTTPS):  ... | bash -s -- ip
 # Повторный запуск обновляет сайт (данные пользователей не трогаются); с доменом — включает HTTPS.
@@ -25,7 +25,7 @@ DATA=/var/lib/monomach
 ENVF=/etc/monomach.env
 
 [ "$(id -u)" = 0 ] || { echo "Запустите от root (sudo -i)"; exit 1; }
-echo "== Monomach: сайт $SCHEME://$DOMAIN"
+echo "== WindowsFX: сайт $SCHEME://$DOMAIN"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
@@ -67,11 +67,11 @@ mkdir -p "$DATA"; chown -R monomach:monomach "$DATA"; chmod 700 "$DATA"
 if [ ! -f "$ENVF" ]; then
   PW=$(head -c 18 /dev/urandom | base64 | tr -d '/+=' | cut -c1-16)
   cat > "$ENVF" <<EOF
-# Monomach — настройки сайта. После изменений: systemctl restart monomach
+# WindowsFX — настройки сайта. После изменений: systemctl restart monomach
 PORT=8080
 HOST=127.0.0.1
 DATA_DIR=$DATA
-SITE_NAME=Monomach
+SITE_NAME=WindowsFX
 PUBLIC_URL=$SCHEME://$DOMAIN
 SECURE_COOKIES=$([ $IPMODE = 1 ] && echo 0 || echo 1)
 # Лимит личного диска нового пользователя, МБ (можно менять в панели администратора)
@@ -91,7 +91,7 @@ sed -i "s#^PUBLIC_URL=.*#PUBLIC_URL=$SCHEME://$DOMAIN#; s#^SECURE_COOKIES=.*#SEC
 
 cat > /etc/systemd/system/monomach.service <<EOF
 [Unit]
-Description=Monomach.ru — режим эффективной работы
+Description=WindowsFX — рабочая среда
 After=network.target
 
 [Service]

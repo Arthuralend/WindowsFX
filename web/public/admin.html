@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monomach — администрирование</title>
+<title>WindowsFX — администрирование</title>
 <link rel="icon" href="/web/icon.svg">
 <meta name="robots" content="noindex">
 <style>
@@ -116,7 +116,7 @@
 <section id="auth" hidden>
   <form id="auth-form">
     <img src="/web/icon.svg" width="40" height="40" alt="">
-    <h1>Администрирование Monomach</h1>
+    <h1>Администрирование WindowsFX</h1>
     <label for="a-login">Логин администратора</label>
     <input id="a-login" autocomplete="username" required>
     <label for="a-pass">Пароль</label>
@@ -128,7 +128,7 @@
 
 <div id="app" hidden>
   <nav id="nav">
-    <div class="logo"><img src="/web/icon.svg" alt=""><div><b>Monomach</b><small>Администрирование</small></div></div>
+    <div class="logo"><img src="/web/icon.svg" alt=""><div><b>WindowsFX</b><small>Администрирование</small></div></div>
     <a data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/></svg>Обзор</a>
     <a data-v="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Пользователи</a>
     <a data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Журнал</a>
@@ -384,7 +384,7 @@
         <div class="card stat"><small>Диск сервера</small>${s.disk ? `<b style="font-size:19px">${fmtB(s.disk.total - s.disk.free)}</b><span>из ${fmtB(s.disk.total)}</span><div class="bar"><i style="width:${(s.disk.total - s.disk.free) / s.disk.total * 100}%"></i></div>` : '<b>—</b>'}</div>
       </div>
       <div class="card"><dl>
-        <dt>Версия Monomach</dt><dd>${esc(s.version)}</dd><dt>Node.js</dt><dd>${esc(s.node)}</dd>
+        <dt>Версия WindowsFX</dt><dd>${esc(s.version)}</dd><dt>Node.js</dt><dd>${esc(s.node)}</dd>
         <dt>Папка данных</dt><dd>${esc(s.dataDir)}</dd><dt>База данных</dt><dd>${fmtB(s.dbSize)}</dd>
         <dt>Процесс сервера</dt><dd>${fmtB(s.rss)} памяти</dd>
       </dl></div>

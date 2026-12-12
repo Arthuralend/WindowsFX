@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Monomach RDP: проверка имени и пароля из Windows App.
+/* WindowsFX RDP: проверка имени и пароля из Windows App.
    Вызывается PAM (pam_exec expose_authtok) от root, когда xrdp принимает вход: пароль приходит на stdin,
    имя — в PAM_USER. Проверяет сам сайт (POST /api/rdp/auth); при успехе одноразовый ключ входа
    кладётся в /run/monomach-rdp/<имя>.token — его заберёт rdp-session.sh и откроет рабочий стол. */

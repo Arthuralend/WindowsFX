@@ -19,8 +19,7 @@ Apps.register({
     if (!Store.get('startPinned').includes('doom')) Store.update('startPinned', p => [...p, 'doom']);
     // сайт и Mac: ярлыки не пишутся в настоящие папки пользователя
     if (FX.web) { Persist.set('doom.installed', true); return; }
-    const lnk = FS.P.desktop + '/DOOM.lnk';
-    if (FS.isDir(FS.P.desktop) && !FS.exists(lnk)) FS.write(lnk, JSON.stringify({ app: 'doom' }));
+    // рабочий стол — чистая папка пользователя: ярлык DOOM туда не кладётся (DOOM есть в «Пуске»)
     const exe = 'D:/Игры/DOOM/doom.exe';
     if (FS.isDir('D:') && !FS.exists(exe)) { FS.mkdirp('D:/Игры/DOOM'); FS.write(exe, 'doom'); }
     Persist.set('doom.installed', true);

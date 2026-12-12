@@ -216,7 +216,7 @@ img.icon { object-fit: contain; display: inline-block; vertical-align: middle; b
 body.vp-fullscreen #taskbar { visibility: hidden; }
 
 /* ---------- Языки ввода ---------- */
-.kbd-osd { position: fixed; right: 18px; bottom: 76px; z-index: 30000; padding: 8px; border-radius: 12px; background: var(--glass-strong); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shadow); opacity: 0; transform: translateY(8px); transition: opacity .18s, transform .18s; pointer-events: none; min-width: 230px; }
+.kbd-osd { position: fixed; right: 18px; bottom: 60px; z-index: 30000; padding: 8px; border-radius: 12px; background: var(--glass-strong); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shadow); opacity: 0; transform: translateY(8px); transition: opacity .18s, transform .18s; pointer-events: none; min-width: 230px; }
 .kbd-osd.show { opacity: 1; transform: none; }
 .kbd-osd div { display: flex; gap: 12px; align-items: center; padding: 6px 10px; border-radius: 8px; }
 .kbd-osd div.on { background: rgba(var(--accent-rgb), .25); }

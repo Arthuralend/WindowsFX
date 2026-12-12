@@ -1,17 +1,17 @@
-/* Документы, Таблицы, Photostore: офисные и графические приложения на WebAssembly в окнах WindowsFX.
-   Документы и Таблицы — сборки Arthuralend/Documents-Tabes (на основе WordCraft и GridCraft),
+/* Write, Table, Photostore: офисные и графические приложения на WebAssembly в окнах WindowsFX.
+   Write и Table — пакет FS Office (Arthuralend/Documents-Tabes, на основе WordCraft и GridCraft),
    Photostore — PhotoCraft; всё — открытый код (MIT OR Apache-2.0). Сборка: .github/workflows/craft-web.yml. */
 'use strict';
 
 const CraftApps = {
   lexicon: {
-    name: 'Документы', icon: 'lexicon', engine: 'WordCraft', desc: 'Текстовый редактор с проверкой орфографии, аналог Word',
-    keywords: 'документы word ворд документ текст docx редактор wordcraft lexicon лексикон', kinds: ['doc', 'text'], exts: ['docx', 'doc', 'odt', 'rtf', 'txt', 'md', 'html'],
+    name: 'Write', icon: 'lexicon', engine: 'WordCraft', desc: 'Текстовый редактор FS Office с проверкой орфографии',
+    keywords: 'write документы word ворд документ текст docx редактор fs office wordcraft lexicon лексикон', kinds: ['doc', 'text'], exts: ['docx', 'doc', 'odt', 'rtf', 'txt', 'md', 'html'],
     defExt: 'docx', dir: () => FS.P.docs, width: 1100, height: 760,
   },
   tabs: {
-    name: 'Таблицы', icon: 'tabs', engine: 'GridCraft', desc: 'Электронные таблицы, аналог Excel',
-    keywords: 'таблицы excel эксель таблица xlsx csv gridcraft tabs', kinds: ['sheet'], exts: ['xlsx', 'xls', 'ods', 'csv'],
+    name: 'Table', icon: 'tabs', engine: 'GridCraft', desc: 'Электронные таблицы FS Office',
+    keywords: 'table таблицы excel эксель таблица xlsx csv fs office gridcraft tabs', kinds: ['sheet'], exts: ['xlsx', 'xls', 'ods', 'csv'],
     defExt: 'xlsx', dir: () => FS.P.docs, width: 1160, height: 760,
   },
   photostore: {
@@ -137,7 +137,7 @@ function openCraft(appId, args = {}) {
     e.titleT = setInterval(() => {
       try {
         const t = frame.contentDocument?.title || '';
-        if (!e.path && t && !/^(WordCraft|GridCraft|PhotoCraft|Lexicon|Tabs|Photostore|Документы|Таблицы)$/i.test(t)) win.setTitle(t.replace(/(WordCraft|GridCraft|PhotoCraft|Lexicon|Tabs|Photostore)/g, def.name));
+        if (!e.path && t && !/^(WordCraft|GridCraft|PhotoCraft|Lexicon|Tabs|Photostore|Документы|Таблицы|Write|Table)$/i.test(t)) win.setTitle(t.replace(/(WordCraft|GridCraft|PhotoCraft|Lexicon|Tabs|Photostore)/g, def.name));
       } catch {}
     }, 2000);
   });
@@ -159,7 +159,7 @@ Object.entries(CraftApps).forEach(([id, def]) => Apps.register({
 }));
 window.CraftHost = CraftHost;
 
-// Клавиши навигации: пока клавиатура в окне Документов / Таблиц / Photostore, Android отдаёт стрелки
+// Клавиши навигации: пока клавиатура в окне Write / Table / Photostore, Android отдаёт стрелки
 // напрямую (FXHost.key), минуя поле ввода — иначе экранная клавиатура может их «съесть».
 (function craftKeys() {
   let routed = false;

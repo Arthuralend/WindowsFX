@@ -142,6 +142,11 @@ const FileOps = (() => {
 
   // ---------- Буфер обмена ----------
   function copy(paths) { clip = { mode: 'copy', paths: [...paths] }; em.emit('clip'); }
+  function copyPath(p) {
+    const text = FS.isDevice(p) ? (FS.toNative(p) || FS.display(p)) : FS.display(p);
+    try { typeof Clip !== 'undefined' ? Clip.write(text) : navigator.clipboard?.writeText(text); } catch {}
+    UI.notify({ title: 'Путь скопирован', body: text, icon: 'copy', transient: true });
+  }
   function cut(paths) { clip = { mode: 'cut', paths: [...paths] }; em.emit('clip'); }
   function canPaste() { return !!clip && clip.paths.some(p => FS.get(p)); }
   function isCut(path) { return clip?.mode === 'cut' && clip.paths.includes(path); }
@@ -228,8 +233,8 @@ const FileOps = (() => {
     if (t.kind === 'audio') list.unshift(['fxplayer', 'Видеоплеер']);
     if (t.kind === 'archive') list.unshift(['winarch', 'WinArchivator']);
     if (t.kind === 'pdf') list.unshift(['pdf', 'Просмотр PDF']);
-    if (t.kind === 'doc' || t.kind === 'text') list.unshift(['lexicon', 'Документы']);
-    if (t.kind === 'sheet' || FS.ext(path) === 'csv') list.unshift(['tabs', 'Таблицы']);
+    if (t.kind === 'doc' || t.kind === 'text') list.unshift(['lexicon', 'Write']);
+    if (t.kind === 'sheet' || FS.ext(path) === 'csv') list.unshift(['tabs', 'Table']);
     if (t.kind === 'image' || t.kind === 'psd') list.unshift(['photostore', 'Photostore']);
     const items = list.filter(([a]) => Apps.get(a)).map(([a, n]) => ({ label: n, icon: 'app:' + Apps.get(a).icon, action: () => openWith(path, a) }));
     if (FS.isDevice(path)) items.push({ sep: true }, { label: FX.extLabel, icon: 'external', action: () => FX.call('openExternal', FS.toNative(path), true) });
@@ -243,7 +248,15 @@ const FileOps = (() => {
     const node = FS.get(p);
     const t = FS.typeOf(p, node);
     const prot = paths.some(FS.isProtected);
+    const share = single && node?.t === 'f' && FS.isDevice(p) ? { label: FX.mac ? 'Показать в Finder' : 'Поделиться…', icon: 'share', action: () => FX.call('share', FS.toNative(p)) } : null;
     return [
+      { bar: [
+        { label: 'Вырезать', icon: 'cut', shortcut: 'Ctrl+X', disabled: prot, action: () => cut(paths) },
+        { label: 'Копировать', icon: 'copy', shortcut: 'Ctrl+C', action: () => copy(paths) },
+        single ? { label: 'Переименовать', icon: 'rename', shortcut: 'F2', disabled: prot, action: () => ctx.rename ? ctx.rename(p) : renameDialog(p) } : null,
+        share,
+        { label: 'Удалить', icon: 'trash', shortcut: 'Del', disabled: prot, action: () => remove(paths) },
+      ] },
       { label: 'Открыть', icon: 'folder-open', shortcut: 'Enter', action: () => paths.forEach(open) },
       ...(ctx.extra || []),
       single && t.kind === 'folder' ? { label: 'Открыть в новом окне', icon: 'external', action: () => Apps.launch('explorer', { path: p, newWindow: true }) } : null,
@@ -253,13 +266,9 @@ const FileOps = (() => {
       single && t.kind === 'image' ? { label: 'Сделать фоном рабочего стола', icon: 'image', action: () => setWallpaper(p) } : null,
       single && t.kind === 'folder' && canPaste() ? { label: 'Вставить', icon: 'paste', action: () => paste(p) } : null,
       { sep: true },
-      { label: 'Вырезать', icon: 'cut', shortcut: 'Ctrl+X', disabled: prot, action: () => cut(paths) },
-      { label: 'Копировать', icon: 'copy', shortcut: 'Ctrl+C', action: () => copy(paths) },
-      single && ctx.dir !== FS.P.desktop ? { label: 'Создать ярлык на рабочем столе', icon: 'external', action: () => createShortcut(p, FS.P.desktop) } : null,
-      single ? { label: 'Переименовать', icon: 'rename', shortcut: 'F2', disabled: prot, action: () => ctx.rename ? ctx.rename(p) : renameDialog(p) } : null,
-      { label: 'Удалить', icon: 'trash', shortcut: 'Del', disabled: prot, action: () => remove(paths) },
-      { sep: true },
-      single && node?.t === 'f' && FS.isDevice(p) ? { label: FX.mac ? 'Показать в Finder' : 'Поделиться…', icon: 'share', action: () => FX.call('share', FS.toNative(p)) } : null,
+      single && ctx.dir !== FS.P.desktop ? { label: 'Создать ярлык в «Рабочей среде»', icon: 'external', action: () => createShortcut(p, FS.P.desktop) } : null,
+      single && t.kind !== 'folder' ? { label: 'Копировать путь', icon: 'copy', action: () => copyPath(p) } : null,
+      share ? { sep: true } : null,
       single && node?.t === 'f' && !FS.isDevice(p) ? { label: 'Сохранить в «Загрузки» устройства', icon: 'download', action: () => { try { const out = FS.copy(p, FS.P.downloads); UI.notify({ title: 'Файл сохранён', body: FS.display(out), icon: 'download', transient: true }); } catch (e) { UI.alert('Сохранение', e.message, 'error'); } } } : null,
       single ? { label: 'Свойства', icon: 'info', shortcut: 'Alt+Enter', action: () => UI.properties(p) } : null,
     ];

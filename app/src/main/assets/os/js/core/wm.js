@@ -8,7 +8,7 @@ const WM = (() => {
   let desktops = [{ name: 'Рабочий стол 1' }];
   let curDesk = 0;
   let shownDesktop = null; // окна, свёрнутые кнопкой «Свернуть все»
-  const TASKBAR_SPACE = 64;
+  const TASKBAR_SPACE = 48;
   const layer = () => document.getElementById('windows');
   const anims = () => Store.get('animations');
 

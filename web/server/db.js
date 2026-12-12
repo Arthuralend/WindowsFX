@@ -1,4 +1,4 @@
-/* Monomach: база данных (SQLite, встроенный модуль Node.js 22) */
+/* WindowsFX: база данных (SQLite, встроенный модуль Node.js 22) */
 'use strict';
 const { DatabaseSync } = require('node:sqlite');
 const path = require('path');

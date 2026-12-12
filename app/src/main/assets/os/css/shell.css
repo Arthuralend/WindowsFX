@@ -14,7 +14,7 @@
 
 /* ===== Рабочий стол ===== */
 #desktop {
-  position: absolute; inset: 0 0 64px 0;
+  position: absolute; inset: 0 0 48px 0;
   outline: none;
 }
 html.tb-autohide #desktop { bottom: 0; }
@@ -52,10 +52,10 @@ html.tb-autohide #desktop { bottom: 0; }
 
 /* ===== Панель задач ===== */
 #taskbar {
-  position: absolute; left: 8px; right: 8px; bottom: 8px; height: 52px;
-  border-radius: 16px;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 48px;
+  border-radius: 0;
   display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); align-items: center;
-  padding: 0 6px;
+  padding: 0 4px 0 12px;
   z-index: 9000;
   transition: transform .25s var(--ease), opacity .25s;
 }
@@ -63,7 +63,7 @@ html.tb-autohide #desktop { bottom: 0; }
 #taskbar.left .tb-center { order: 0; justify-self: start; }
 #taskbar.left .tb-widgets { order: 1; justify-self: end; margin-right: 8px; }
 #taskbar.left .tb-right { order: 2; }
-html.tb-autohide #taskbar { transform: translateY(calc(100% + 10px)); }
+html.tb-autohide #taskbar { transform: translateY(100%); }
 html.tb-autohide #taskbar.peek, html.tb-autohide #taskbar:hover { transform: none; }
 .tb-hot { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; z-index: 8999; }
 
@@ -171,14 +171,14 @@ html.tb-autohide #taskbar.peek, html.tb-autohide #taskbar:hover { transform: non
 
 /* ===== Меню «Пуск» ===== */
 #start-menu {
-  bottom: 70px; left: 50%;
-  width: 680px; max-width: calc(100vw - 16px);
-  height: min(740px, calc(100vh - 86px));
-  margin-left: -340px;
+  bottom: 60px; left: 50%;
+  width: 642px; max-width: calc(100vw - 16px);
+  height: min(726px, calc(100vh - 72px));
+  margin-left: -321px;
   display: flex; flex-direction: column;
   overflow: hidden;
 }
-#start-menu.left { left: 8px; margin-left: 0; }
+#start-menu.left { left: 12px; margin-left: 0; }
 @media (max-width: 700px) { #start-menu { left: 8px; margin-left: 0; } }
 .sm-search { padding: 22px 28px 6px; }
 .sm-search-box {
@@ -237,7 +237,7 @@ html[data-theme="light"] .sm-footer { background: rgba(0, 0, 0, .03); }
 .sm-results-list .group:first-child { margin-top: 0; }
 
 /* ===== Быстрые настройки ===== */
-#quick-settings { right: 8px; bottom: 70px; width: 380px; padding: 18px 18px 0; overflow: hidden; }
+#quick-settings { right: 12px; bottom: 60px; width: 380px; padding: 18px 18px 0; overflow: hidden; }
 .qs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .qs-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .qs-btn {
@@ -260,7 +260,7 @@ html[data-theme="light"] .qs-foot { background: rgba(0, 0, 0, .03); }
 .qs-batt:hover { background: var(--hover); }
 
 /* ===== Центр уведомлений и календарь ===== */
-#notif-center { right: 8px; bottom: 70px; width: 380px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 86px); }
+#notif-center { right: 12px; bottom: 60px; width: 380px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 72px); }
 .nc-card { border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
 .nc-notifs { flex: 1 1 auto; min-height: 0; }
 .nc-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px; font-weight: 600; }
@@ -293,7 +293,7 @@ html[data-theme="light"] .qs-foot { background: rgba(0, 0, 0, .03); }
 
 /* ===== Виджеты ===== */
 #widgets-panel {
-  left: 8px; bottom: 70px; top: 8px;
+  left: 12px; bottom: 60px; top: 12px;
   width: min(760px, calc(100vw - 16px));
   padding: 22px;
   overflow: auto;
@@ -387,7 +387,7 @@ html[data-theme="light"] .tv-desk-name { color: var(--fg); text-shadow: none; }
 .snap-zone:hover { background: var(--accent); border-color: var(--accent); }
 
 /* ===== Уведомления (тосты) ===== */
-#toasts { position: absolute; right: 12px; bottom: 76px; z-index: 9600; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
+#toasts { position: absolute; right: 12px; bottom: 60px; z-index: 9600; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
 .toast {
   width: 364px; border-radius: 12px; padding: 12px 14px 14px;
   pointer-events: auto;

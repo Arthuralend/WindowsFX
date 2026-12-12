@@ -1,6 +1,6 @@
 #!/bin/bash
-# Monomach RDP: сеанс пользователя. xrdp запускает этот файл вместо рабочего стола Linux.
-# Открывает рабочий стол Monomach в Chromium во весь экран (режим киоска) и следит,
+# WindowsFX RDP: сеанс пользователя. xrdp запускает этот файл вместо рабочего стола Linux.
+# Открывает рабочий стол WindowsFX в Chromium во весь экран (режим киоска) и следит,
 # не нажал ли пользователь «Выйти» (тогда сеанс закрывается и Windows App отключается).
 
 PORT=8080
@@ -23,7 +23,7 @@ fi
 
 export LANG="${LANG:-ru_RU.UTF-8}"
 xset s off -dpms 2>/dev/null
-xsetroot -solid '#1f1e1d' 2>/dev/null
+xsetroot -solid '#14271b' 2>/dev/null
 # окна без рамок и всегда во весь экран (в том числе при изменении размера окна Windows App)
 command -v matchbox-window-manager >/dev/null && matchbox-window-manager -use_titlebar no -use_cursor yes &
 

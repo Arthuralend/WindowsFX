@@ -1,6 +1,6 @@
 name: Build Craft engines (Документы, Таблицы, Photostore)
 
-# Builds the WebAssembly office apps of WindowsFX / Monomach:
+# Builds the WebAssembly office apps of WindowsFX / WindowsFX:
 #   - Документы — apps/wordcraft-web of Arthuralend/Documents-Tabes (Lexicon: WordCraft with Russian spelling,
 #     themes and «Расчёты»);
 #   - Таблицы — tables/ of Arthuralend/Documents-Tabes (GridCraft with the Lexicon changes); the browser entry
@@ -71,8 +71,10 @@ jobs:
           git clone -q --filter=blob:none --no-checkout https://github.com/storytold/gridcraft gc
           git -C gc archive ${{ matrix.gridcraft_web_from }} apps/gridcraft-web | tar -x -C src/${{ matrix.ws }}
           ls src/${{ matrix.ws }}/apps
+          # новые поля Chrome в Table (например file_button) — значения по умолчанию
+          sed -i 's/gridcraft_ui_egui::Chrome { title_bar: false, file_tab: false }/gridcraft_ui_egui::Chrome { title_bar: false, file_tab: false, ..Default::default() }/' src/${{ matrix.ws }}/apps/gridcraft-web/src/web.rs
           # название и заставка загрузки — по-русски, как в остальной программе
-          sed -i 's#<title>GridCraft</title>#<title>Таблицы</title>#; s#Loading GridCraft&hellip;#Загрузка Таблиц\&hellip;#' src/${{ matrix.ws }}/apps/gridcraft-web/index.html
+          sed -i 's#<title>GridCraft</title>#<title>Table</title>#; s#Loading GridCraft&hellip;#Загрузка Table\&hellip;#' src/${{ matrix.ws }}/apps/gridcraft-web/index.html
           grep -n "<title>\|_loading\">" src/${{ matrix.ws }}/apps/gridcraft-web/index.html
 
       - name: WindowsFX changes (names, links, language, dictionary)
@@ -119,7 +121,7 @@ jobs:
         with:
           tag_name: craft-assets
           name: Craft engines (Документы, Таблицы, Photostore)
-          body: "Web builds used by WindowsFX and Monomach: Документы and Таблицы from Arthuralend/Documents-Tabes (WordCraft and GridCraft with the Lexicon changes), Photostore from PhotoCraft (tools/craft-patch.sh); MIT OR Apache-2.0. egui-wgpu is limited to the GPU's texture size."
+          body: "Web builds used by WindowsFX and WindowsFX: Документы and Таблицы from Arthuralend/Documents-Tabes (WordCraft and GridCraft with the Lexicon changes), Photostore from PhotoCraft (tools/craft-patch.sh); MIT OR Apache-2.0. egui-wgpu is limited to the GPU's texture size."
           files: out/${{ matrix.app }}-web.zip
           prerelease: true
           make_latest: false

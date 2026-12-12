@@ -722,7 +722,7 @@ const WinArch = (() => {
     $('.wa-up', b).onclick = goUp;
     $('.wa-drives', b).onclick = e => {
       const r = e.currentTarget.getBoundingClientRect();
-      const places = [['Рабочий стол', FS.P.desktop, 'folder-desktop'], ['Документы', FS.P.docs, 'folder-docs'], ['Загрузки', FS.P.downloads, 'folder-downloads'], ['Изображения', FS.P.pictures, 'folder-images'], ['Видео', FS.P.videos, 'folder-video'], { sep: true }, ...FS.drives().map(d => [`${d.label} (${d.letter})`, d.letter, d.device ? 'drive-phone' : 'drive-win'])];
+      const places = [['Рабочая среда', FS.P.desktop, 'folder-desktop'], ['Документы', FS.P.docs, 'folder-docs'], ['Загрузки', FS.P.downloads, 'folder-downloads'], ['Изображения', FS.P.pictures, 'folder-images'], ['Видео', FS.P.videos, 'folder-video'], { sep: true }, ...FS.drives().map(d => [`${d.label} (${d.letter})`, d.letter, d.device ? 'drive-phone' : 'drive-win'])];
       UI.menu(r.left - 220, r.bottom + 2, places.map(x => x.sep ? x : { label: x[0], icon: 'app:' + x[2], action: () => { if (mode === 'arc') closeArchive(); dir = x[1]; render(); } }));
     };
     $$('.wa-head span', b).forEach(s => s.onclick = () => { sort = { k: s.dataset.s, asc: sort.k === s.dataset.s ? !sort.asc : true }; render(); });

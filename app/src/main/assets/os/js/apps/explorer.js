@@ -14,7 +14,7 @@ function openExplorer(args = {}) {
     'bin://': { name: 'Корзина', icon: 'recycle' },
   };
   const QUICK = [
-    ['Рабочий стол', FS.P.desktop, 'folder-desktop'], ['Загрузки', FS.P.downloads, 'folder-downloads'], ['Документы', FS.P.docs, 'folder-docs'],
+    ['Рабочая среда', FS.P.desktop, 'folder-desktop'], ['Загрузки', FS.P.downloads, 'folder-downloads'], ['Документы', FS.P.docs, 'folder-docs'],
     ['Изображения', FS.P.pictures, 'folder-images'], ['Музыка', FS.P.music, 'folder-music'], ['Видео', FS.P.videos, 'folder-video'],
   ];
 
