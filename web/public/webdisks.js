@@ -1,4 +1,4 @@
-/* Monomach: подключение дисков пользователем — Яндекс Диск, Облако Mail.ru, Google Диск, WebDAV, папка компьютера.
+/* WindowsFX: подключение дисков пользователем — Яндекс Диск, Облако Mail.ru, Google Диск, WebDAV, папка компьютера.
    Окно «Подключить диск», раздел в Параметрах, пункты в Проводнике. Подключается перед js/main.js. */
 'use strict';
 
@@ -86,7 +86,7 @@ const WebDisks = (() => {
       <label>${kind === 'webdav' ? 'Пароль' : 'Пароль приложения'}<input class="input" name="password" type="password" autocomplete="new-password"></label>
       <label><div>Название диска <span class="muted">(необязательно)</span></div><input class="input" name="label" placeholder="${{ yandex: 'Яндекс Диск', mailru: 'Облако Mail.ru', webdav: 'Мой сервер' }[kind]}" maxlength="40"></label>
       <div class="wd-help">${HELP[kind]}</div>
-      <div class="wd-note">Пароль хранится на сервере Monomach в зашифрованном виде и используется только для доступа к вашему диску. Отключить диск можно в любой момент.</div>
+      <div class="wd-note">Пароль хранится на сервере WindowsFX в зашифрованном виде и используется только для доступа к вашему диску. Отключить диск можно в любой момент.</div>
     </div>`);
     for (const [k, v] of Object.entries(vals)) { const i = box.querySelector(`[name="${k}"]`); if (i) i.value = v; }
     const r = await UI.dialog({
@@ -118,7 +118,7 @@ const WebDisks = (() => {
   // ---------- отключение и переименование
   async function remove(d) {
     const local = isLocal(d);
-    if (!await UI.confirm('Отключить диск', `Отключить «${d.label}» (${d.letter})?\n${local ? 'Сама папка и файлы на компьютере останутся.' : 'Файлы в облаке не удаляются — диск просто исчезнет из Monomach.'}`, { ok: 'Отключить' })) return;
+    if (!await UI.confirm('Отключить диск', `Отключить «${d.label}» (${d.letter})?\n${local ? 'Сама папка и файлы на компьютере останутся.' : 'Файлы в облаке не удаляются — диск просто исчезнет из WindowsFX.'}`, { ok: 'Отключить' })) return;
     try {
       if (local) await LocalDisks.remove(idOf(d));
       else await api('remove', { id: idOf(d) });

@@ -39,6 +39,11 @@ const Icons = (() => {
     s += '<linearGradient id="wx-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#ffa41a"/></linearGradient><linearGradient id="wx-moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f1ff"/><stop offset="1" stop-color="#b9b3e8"/></linearGradient><linearGradient id="wx-cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd7ea"/></linearGradient><linearGradient id="wx-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b4c8"/><stop offset="1" stop-color="#6c7890"/></linearGradient>';
     s += '<linearGradient id="ic-psbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset=".5" stop-color="#ec3f8f"/><stop offset="1" stop-color="#6d3df5"/></linearGradient><linearGradient id="ic-wa1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99cff"/><stop offset="1" stop-color="#6a55f0"/></linearGradient><linearGradient id="ic-wa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fe0c8"/><stop offset="1" stop-color="#0f9e8c"/></linearGradient><linearGradient id="ic-wa3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#f08a0c"/></linearGradient><linearGradient id="ic-vpbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f45"/><stop offset="1" stop-color="#0d0f1a"/></linearGradient><linearGradient id="ic-vpplay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff5f6d"/><stop offset="1" stop-color="#d63bff"/></linearGradient><radialGradient id="ic-glow2" cx=".3" cy=".25" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>';
     s += '<linearGradient id="ic-rmbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7eaf1"/></linearGradient><linearGradient id="ic-tgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa2ff"/><stop offset="1" stop-color="#2346d8"/></linearGradient><linearGradient id="ic-lnbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2a4d"/><stop offset="1" stop-color="#0b1022"/></linearGradient><linearGradient id="ic-torbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6cff"/><stop offset="1" stop-color="#4a1fa8"/></linearGradient><radialGradient id="ic-tmbg" cx=".5" cy=".4" r=".65"><stop offset="0" stop-color="#34405a"/><stop offset="1" stop-color="#1c2335"/></radialGradient><radialGradient id="ic-ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></radialGradient>';
+    // плитки значков WindowsFX (app-tiles.js): кремовое основание и зелёные плитки
+    s += '<linearGradient id="ic-t-cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#e6dcc5"/></linearGradient>'
+      + '<linearGradient id="ic-t-cream2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecdb"/><stop offset="1" stop-color="#ddd0b2"/></linearGradient>'
+      + '<linearGradient id="ic-t-dark" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#3d7c48"/><stop offset="1" stop-color="#1c4b2b"/></linearGradient>'
+      + '<linearGradient id="ic-t-mid" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#7cb465"/><stop offset="1" stop-color="#4a8742"/></linearGradient>';
     s += '</defs></svg>';
     return s;
   }
@@ -121,11 +126,21 @@ const Icons = (() => {
   const shortcutBadge = '<g transform="translate(2 30)"><rect width="15" height="15" rx="3" fill="#fff" stroke="rgba(0,0,0,.25)"/><path d="M4.5 11V8.5A3.5 3.5 0 0 1 8 5h3M8.5 2.5L11 5 8.5 7.5" stroke="#2f6bff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
 
   /** Цветная иконка приложения/файла */
+  // Значки программ WindowsFX: плитки с картинки оформления (img/apps), Write и Table — значки FS Office
+  const RASTER = {
+    start: 'logo', explorer: 'explorer', browser: 'browser', calendar: 'calendar', photos: 'photos', notepad: 'notes',
+    settings: 'settings', terminal: 'terminal', winarch: 'archiver', music: 'media', fxplayer: 'video',
+    recycle: 'recycle', 'recycle-full': 'recycle', tor: 'security', 'drive-cloud': 'cloud', lexicon: 'write', tabs: 'table',
+    doom: 'games', pdf: 'documents',
+  };
   function get(name, size = 24, opts = {}) {
     if (typeof name === 'string' && name.startsWith('img:')) {
       return `<img class="icon" src="${String(name.slice(4)).replace(/"/g, '&quot;')}" width="${size}" height="${size}" alt="" draggable="false" loading="lazy">`;
     }
-    const body = app[name] || app['file-generic'];
+    const tiles = typeof AppTiles !== 'undefined' ? AppTiles : {};
+    const body = RASTER[name] ? `<image href="img/apps/${RASTER[name]}.webp" x="0" y="0" width="48" height="48"/>`
+      : (tiles[name] || (name === 'prism' && tiles.photostore)) ? `<g transform="translate(24 24) scale(1.11) translate(-24 -24.6)">${tiles[name] || tiles.photostore}</g>`
+      : app[name] || app['file-generic'];
     return `<svg class="icon" viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true">${body}${opts.shortcut ? shortcutBadge : ''}</svg>`;
   }
 

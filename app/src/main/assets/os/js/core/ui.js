@@ -53,6 +53,21 @@ const UI = (() => {
     items.filter(Boolean).forEach(it => {
       if (it.sep) { m.append(h('<div class="ctx-sep"></div>')); return; }
       if (it.header) { m.append(h(`<div class="ctx-header">${esc(it.header)}</div>`)); return; }
+      // Строка значков сверху, как в контекстном меню Windows 11
+      if (it.bar) {
+        const bar = h('<div class="ctx-bar"></div>');
+        it.bar.filter(Boolean).forEach(bi => {
+          const btn = h(`<button class="ctx-bar-btn ${bi.disabled ? 'disabled' : ''}" title="${esc(bi.label + (bi.shortcut ? ' (' + bi.shortcut + ')' : ''))}" aria-label="${esc(bi.label)}">${renderIcon(bi.icon)}</button>`);
+          btn.addEventListener('mouseenter', () => {
+            menus.filter(x => +x.dataset.level > level).forEach(x => x.remove());
+            menus = menus.filter(x => +x.dataset.level <= level);
+          });
+          btn.addEventListener('click', e => { e.stopPropagation(); if (bi.disabled) return; closeMenus(); bi.action?.(); });
+          bar.append(btn);
+        });
+        if (bar.children.length) m.append(bar);
+        return;
+      }
       const row = h(`<div class="ctx-item ${it.disabled ? 'disabled' : ''} ${it.danger ? 'danger' : ''}" role="menuitem">
         <span class="ctx-ic">${it.checked ? Icons.ui('check', 16) : it.swatch ? `<i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${esc(it.swatch)}"></i>` : renderIcon(it.icon)}</span>
         <span class="ctx-label">${esc(it.label)}</span>
@@ -307,7 +322,7 @@ const UI = (() => {
       let selected = null;
 
       const side = $('.pk-side', dlg);
-      [['Рабочий стол', FS.P.desktop, 'folder-desktop'], ['Документы', FS.P.docs, 'folder-docs'], ['Загрузки', FS.P.downloads, 'folder-downloads'],
+      [['Рабочая среда', FS.P.desktop, 'folder-desktop'], ['Документы', FS.P.docs, 'folder-docs'], ['Загрузки', FS.P.downloads, 'folder-downloads'],
         ['Изображения', FS.P.pictures, 'folder-images'], ['Музыка', FS.P.music, 'folder-music'], ['Видео', FS.P.videos, 'folder-video'],
         ['Диск C:', 'C:', 'drive-win'], ['Диск D:', 'D:', 'drive']].forEach(([n, p, ic]) => {
         const b = h(`<div class="pk-side-item">${Icons.get(ic, 18)}<span>${esc(n)}</span></div>`);

@@ -1,5 +1,5 @@
-// Monomach для Mac — полноэкранная рабочая среда.
-// Программа запускает встроенный сервер Monomach (Node.js) только для этого Mac (127.0.0.1, вход по секретному ключу)
+// WindowsFX для Mac — полноэкранная рабочая среда.
+// Программа запускает встроенный сервер WindowsFX (Node.js) только для этого Mac (127.0.0.1, вход по секретному ключу)
 // и показывает рабочий стол во встроенном окне WebKit на весь экран. Диск D: — домашняя папка пользователя.
 import Cocoa
 import WebKit
@@ -22,7 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         buildMenu()
         let frame = NSScreen.main?.frame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
         window = NSWindow(contentRect: frame, styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
-        window.title = "Monomach"
+        window.title = "WindowsFX"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.collectionBehavior = [.fullScreenPrimary, .managed]
@@ -43,7 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         web.allowsMagnification = false
         if #available(macOS 13.3, *) { web.isInspectable = true }
         window.contentView!.addSubview(web)
-        showMessage("Monomach", "Запуск рабочей среды…", spinner: true)
+        showMessage("WindowsFX", "Запуск рабочей среды…", spinner: true)
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { self.window.toggleFullScreen(nil) }
@@ -105,7 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             DispatchQueue.main.async { self?.serverStopped(proc.terminationStatus) }
         }
         do { try p.run(); server = p } catch {
-            showMessage("Не удалось запустить Monomach", error.localizedDescription, spinner: false)
+            showMessage("Не удалось запустить WindowsFX", error.localizedDescription, spinner: false)
             return
         }
         waitReady(attempt: 0)
@@ -123,7 +123,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
                 } else if attempt < 150 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.waitReady(attempt: attempt + 1) }
                 } else {
-                    self.showMessage("Monomach не отвечает", "Подробности в файле ~/Library/Application Support/Monomach/server.log", spinner: false)
+                    self.showMessage("WindowsFX не отвечает", "Подробности в файле ~/Library/Application Support/Monomach/server.log", spinner: false)
                 }
             }
         }.resume()
@@ -136,7 +136,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     }
 
     @objc func restartServer() {
-        showMessage("Monomach", "Перезапуск…", spinner: true)
+        showMessage("WindowsFX", "Перезапуск…", spinner: true)
         startServer()
     }
 
@@ -209,11 +209,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     }
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
-        let a = NSAlert(); a.messageText = "Monomach"; a.informativeText = message
+        let a = NSAlert(); a.messageText = "WindowsFX"; a.informativeText = message
         a.beginSheetModal(for: window) { _ in completionHandler() }
     }
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
-        let a = NSAlert(); a.messageText = "Monomach"; a.informativeText = message
+        let a = NSAlert(); a.messageText = "WindowsFX"; a.informativeText = message
         a.addButton(withTitle: "OK"); a.addButton(withTitle: "Отмена")
         a.beginSheetModal(for: window) { r in completionHandler(r == .alertFirstButtonReturn) }
     }
@@ -240,12 +240,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         func item(_ t: String, _ sel: Selector?, _ key: String, _ mods: NSEvent.ModifierFlags = .command) -> NSMenuItem {
             let i = NSMenuItem(title: t, action: sel, keyEquivalent: key); i.keyEquivalentModifierMask = mods; return i
         }
-        sub("Monomach", [
-            item("О программе Monomach", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""),
+        sub("WindowsFX", [
+            item("О программе WindowsFX", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""),
             .separator(),
-            item("Скрыть Monomach", #selector(NSApplication.hide(_:)), "h"),
+            item("Скрыть WindowsFX", #selector(NSApplication.hide(_:)), "h"),
             .separator(),
-            item("Выйти из Monomach", #selector(NSApplication.terminate(_:)), "q"),
+            item("Выйти из WindowsFX", #selector(NSApplication.terminate(_:)), "q"),
         ])
         sub("Правка", [
             item("Отменить", Selector(("undo:")), "z"),

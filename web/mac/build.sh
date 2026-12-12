@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Сборка Monomach.app и Monomach.dmg на Mac (Apple Silicon). Запуск из корня репозитория: web/mac/build.sh
+# Сборка WindowsFX.app и WindowsFX.dmg на Mac (Apple Silicon). Запуск из корня репозитория: web/mac/build.sh
 # Нужны: Xcode Command Line Tools (xcode-select --install), curl, unzip. Готовые офисные программы скачиваются из релиза craft-assets.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 OUT="$ROOT/web/mac/build"
 VER="${VERSION:-1.0.$(date +%y%m%d)}"
-APP="$OUT/Monomach.app"
+APP="$OUT/WindowsFX.app"
 rm -rf "$OUT"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/node" "$APP/Contents/Resources/app/web" "$APP/Contents/Resources/app/assets"
 
 echo "== Swift"
-swiftc -O -target arm64-apple-macos13.0 -o "$APP/Contents/MacOS/Monomach" "$ROOT/web/mac/main.swift" -framework Cocoa -framework WebKit
+swiftc -O -target arm64-apple-macos13.0 -o "$APP/Contents/MacOS/WindowsFX" "$ROOT/web/mac/main.swift" -framework Cocoa -framework WebKit
 
 echo "== Info.plist, значок"
 sed -e "s/__VERSION__/$VER/" -e "s/__BUILD__/${BUILD:-1}/" "$ROOT/web/mac/Info.plist" > "$APP/Contents/Info.plist"
@@ -50,7 +50,7 @@ echo "== DMG"
 D="$OUT/dmg"; mkdir -p "$D"; cp -R "$APP" "$D/"; ln -s /Applications "$D/Applications"
 # hdiutil на машинах CI иногда отвечает «Resource busy» (диск занят службами macOS) — пробуем ещё раз
 for i in 1 2 3 4 5; do
-  hdiutil create -volname "Monomach" -srcfolder "$D" -ov -format UDZO "$OUT/Monomach-$VER-mac-arm64.dmg" >/dev/null && break
+  hdiutil create -volname "WindowsFX" -srcfolder "$D" -ov -format UDZO "$OUT/WindowsFX-$VER-mac-arm64.dmg" >/dev/null && break
   [ "$i" = 5 ] && { echo "hdiutil: не удалось создать DMG"; exit 1; }
   echo "hdiutil: попытка $i не удалась, повтор через $((i * 10)) с"; sleep $((i * 10))
 done

@@ -1,4 +1,4 @@
-/* Monomach: облачный диск по протоколу WebDAV (Яндекс Диск, Облако Mail.ru, Nextcloud, любой WebDAV).
+/* WindowsFX: облачный диск по протоколу WebDAV (Яндекс Диск, Облако Mail.ru, Nextcloud, любой WebDAV).
    Интерфейс тот же, что у LocalDisk: пути относительные (без ведущей «/»). */
 'use strict';
 const fs = require('fs');
@@ -9,7 +9,7 @@ const { Readable, PassThrough } = require('stream');
 const { err } = require('./localdisk');
 
 const posix = path.posix;
-const UA = 'Monomach/1.0 (WebDAV)';
+const UA = 'WindowsFX/1.0 (WebDAV)';
 
 /** Разбор ответа PROPFIND (multistatus) без внешних библиотек; префиксы пространств имён любые */
 function parseMultistatus(xml) {

@@ -1,4 +1,4 @@
-/* Monomach: стили сайта поверх рабочего стола WindowsFX */
+/* WindowsFX: стили сайта поверх рабочего стола WindowsFX */
 
 /* окно «Подключить диск» */
 .wd-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 4px; }

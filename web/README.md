@@ -1,4 +1,4 @@
-# Monomach.ru — режим эффективной работы
+# WindowsFX — рабочая среда
 
 Рабочий стол WindowsFX в браузере: регистрация по имени и паролю, личный диск на сервере (по умолчанию 1 ГБ),
 офисные программы (Lexicon, Tabs, Photostore), Проводник, Напоминания, Дела, Матрица времени и остальные программы.
@@ -45,7 +45,7 @@
 | `DEFAULT_QUOTA_MB` | лимит личного диска нового пользователя (по умолчанию 1024) |
 | `ADMIN_LOGIN`, `ADMIN_PASSWORD` | администратор при первом запуске; `ADMIN_RESET=1` — сбросить пароль на указанный |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | вход через Google для подключения Google Диска |
-| `SITE_NAME` | название на сайте (по умолчанию Monomach) |
+| `SITE_NAME` | название на сайте (по умолчанию WindowsFX) |
 | `RDP_*` | вход через Windows App — см. раздел ниже |
 
 ## Вход через Windows App (RDP)
@@ -92,7 +92,7 @@ curl -fsSL https://raw.githubusercontent.com/Arthuralend/WindowsFX/main/web/depl
 
 1. Откройте [console.cloud.google.com](https://console.cloud.google.com), создайте проект.
 2. «APIs & Services» → «Library» → включите **Google Drive API**.
-3. «OAuth consent screen» → тип External, название Monomach, домен monomach.ru; в «Scopes» добавьте `.../auth/drive`;
+3. «OAuth consent screen» → тип External, название WindowsFX, домен monomach.ru; в «Scopes» добавьте `.../auth/drive`;
    пока приложение не проверено Google, добавьте адреса пользователей в «Test users» (до 100 человек).
 4. «Credentials» → «Create credentials» → «OAuth client ID» → тип **Web application**;
    в «Authorized redirect URIs» укажите `https://monomach.ru/api/cloud/google/callback`.

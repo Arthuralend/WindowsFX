@@ -1,4 +1,4 @@
-/* WindowsFX: подключается внутри окна Документов / Таблиц / Photostore.
+/* WindowsFX: подключается внутри окна Write / Table / Photostore.
    Направляет «Открыть» и «Сохранить» этих приложений в файлы WindowsFX. */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
   } catch (e) {}
   document.documentElement.style.background = '#1e1e1e';
 
-  // 0c) Общий буфер обмена с Android: копирование в Документов / Таблиц / Photostore попадает в буфер Android
+  // 0c) Общий буфер обмена с Android: копирование в Write / Table / Photostore попадает в буфер Android
   //     (таблицы — вместе с HTML), «Вставить из буфера Android» в заголовке окна вставляет скопированное
   //     в других приложениях. До запуска движка — он берёт navigator.clipboard при каждом копировании.
   try { if (window.parent !== window && window.parent.FXClip) window.parent.FXClip.install(window); } catch (e) {}
@@ -44,7 +44,7 @@
     (t.tagName === 'INPUT' ? t : c).dispatchEvent(new KeyboardEvent(type, o));
   };
 
-  // 5b) Языки ввода WindowsFX (ENG / РУС / ՀԱՅ) и в окнах Документах, Таблицах, Photostore
+  // 5b) Языки ввода WindowsFX (ENG / РУС / ՀԱՅ) и в окнах Write, Table, Photostore
   window.addEventListener('keydown', function (e) {
     var K;
     try { K = window.parent !== window && window.parent.Kbd; } catch (err) { K = null; }

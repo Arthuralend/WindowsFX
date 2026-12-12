@@ -5,10 +5,10 @@ const Store = (() => {
   const KEY = 'w12.settings';
   const defaults = {
     // Персонализация
-    theme: 'dark',              // dark | light | auto
-    accent: '#d97757',
+    theme: 'light',             // dark | light | auto
+    accent: '#2f6b3c',
     accentAuto: false,
-    wallpaper: 'claude',
+    wallpaper: 'windowsfx',
     customWallpaper: null,
     transparency: true,
     animations: true,
@@ -35,7 +35,7 @@ const Store = (() => {
     // Учётная запись
     userName: 'Пользователь',
     avatar: null,
-    avatarColor: '#d97757',
+    avatarColor: '#2f6b3c',
     password: '',
     lockOnStart: false,
     lockTimeout: 0,
@@ -90,7 +90,13 @@ const Store = (() => {
       if (!data.wallpaper || data.wallpaper === 'fx') data.wallpaper = defaults.wallpaper;
       if (!data.avatarColor || data.avatarColor.toLowerCase() === '#7a5cff') data.avatarColor = defaults.avatarColor;
     }
-    data.migrated = [...new Set([...(data.migrated || []), 'claude-design', 'winarch', 'fxplayer', 'reminders', 'things', 'lines', 'timematrix'])];
+    // WindowsFX (Windows 11 + зелёная палитра): заменяем оформление Claude, если пользователь его не менял
+    if (!(data.migrated || []).includes('windowsfx-green')) {
+      if (!data.accent || ['#d97757', '#c15f3c'].includes(data.accent.toLowerCase())) data.accent = defaults.accent;
+      if (!data.wallpaper || ['claude', 'clay', 'parchment'].includes(data.wallpaper)) data.wallpaper = defaults.wallpaper;
+      if (!data.avatarColor || data.avatarColor.toLowerCase() === '#d97757') data.avatarColor = defaults.avatarColor;
+    }
+    data.migrated = [...new Set([...(data.migrated || []), 'windowsfx-green', 'claude-design', 'winarch', 'fxplayer', 'reminders', 'things', 'lines', 'timematrix'])];
   })();
 
   const em = new Emitter();
@@ -103,7 +109,7 @@ const Store = (() => {
       console.warn(e);
       if (data.customWallpaper) {
         data.customWallpaper = null;
-        if (data.wallpaper === 'custom') data.wallpaper = 'claude';
+        if (data.wallpaper === 'custom') data.wallpaper = 'windowsfx';
         try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
         typeof UI !== 'undefined' && UI.notify({ title: 'Не удалось сохранить обои', body: 'Изображение слишком большое для хранилища браузера.', icon: 'settings' });
       }

@@ -1,4 +1,4 @@
-/* Monomach: пароли, сессии, защита от подбора */
+/* WindowsFX: пароли, сессии, защита от подбора */
 'use strict';
 const crypto = require('crypto');
 

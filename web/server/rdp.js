@@ -1,11 +1,11 @@
-/* Monomach: вход через Windows App (RDP).
+/* WindowsFX: вход через Windows App (RDP).
    Как это устроено на сервере (deploy/rdp/):
      Windows App ──RDP──▶ xrdp ──PAM──▶ rdp-auth ──▶ POST /api/rdp/auth (этот модуль проверяет имя и пароль)
                                 │
                                 └─▶ rdp-session: Chromium во весь экран → http://localhost:PORT/rdp/enter?t=<одноразовый ключ>
    Каждому пользователю сайта соответствует учётная запись Linux (имя для RDP), её создаёт rdp-sync
    (служба root) по списку rdp/users.json, который ведёт этот модуль. Пароль — тот же, что на сайте:
-   он хранится только в базе Monomach, в Linux учётные записи без пароля. */
+   он хранится только в базе WindowsFX, в Linux учётные записи без пароля. */
 'use strict';
 const fs = require('fs');
 const path = require('path');

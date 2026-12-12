@@ -1,5 +1,5 @@
 Fluent UI System Icons (https://github.com/microsoft/fluentui-system-icons)
-used by WindowsFX / Monomach in js/core/fluent-icons.js (npm package @fluentui/svg-icons).
+used by WindowsFX in js/core/fluent-icons.js (npm package @fluentui/svg-icons).
 
 MIT License
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Monomach RDP: учётные записи Linux для входа через Windows App (запускается от root).
+/* WindowsFX RDP: учётные записи Linux для входа через Windows App (запускается от root).
    Сайт ведёт список пользователей, которым разрешён вход по RDP (DATA_DIR/rdp/users.json);
    этот скрипт создаёт недостающих пользователей Linux (без пароля — пароль проверяет сайт),
    ограничивает им память и процессор и удаляет тех, кого в списке больше нет.
@@ -36,7 +36,7 @@ let created = 0, removed = 0, reload = false;
 for (const [name, u] of wanted) {
   if (members.has(name)) continue;
   if (run('id', [name]).status === 0) { console.error(`skip ${name}: системный пользователь с таким именем уже есть`); continue; }
-  const args = ['--no-create-home', '--home-dir', `${HOME}/${name}`, '--shell', '/bin/bash', '--gid', GROUP, '--comment', `Monomach #${u.id}${u.alias ? ' (alias)' : ''}`, name];
+  const args = ['--no-create-home', '--home-dir', `${HOME}/${name}`, '--shell', '/bin/bash', '--gid', GROUP, '--comment', `WindowsFX #${u.id}${u.alias ? ' (alias)' : ''}`, name];
   // заглавные буквы useradd пропускает только с --badname (Ubuntu 24.04) / --badnames (Ubuntu 22.04)
   let r = run('useradd', /[A-Z]/.test(name) ? ['--badname', ...args] : args);
   if (r.status !== 0 && /[A-Z]/.test(name)) r = run('useradd', ['--badnames', ...args]);
@@ -49,7 +49,7 @@ for (const name of wanted.keys()) {
   if (id.status !== 0) continue;
   const dir = `/etc/systemd/system/user-${id.stdout.toString().trim()}.slice.d`;
   const f = `${dir}/50-monomach.conf`;
-  const body = `# Monomach RDP: ограничения сеанса ${name}\n[Slice]\nMemoryMax=${MEM}\nCPUQuota=${CPU}\nTasksMax=1024\n`;
+  const body = `# WindowsFX RDP: ограничения сеанса ${name}\n[Slice]\nMemoryMax=${MEM}\nCPUQuota=${CPU}\nTasksMax=1024\n`;
   let old = null; try { old = fs.readFileSync(f, 'utf8'); } catch {}
   if (old !== body) { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(f, body); reload = true; }
 }

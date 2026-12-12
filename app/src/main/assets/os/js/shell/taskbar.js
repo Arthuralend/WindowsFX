@@ -15,8 +15,8 @@ const Taskbar = (() => {
         </div>
       </div>
       <div class="tb-center">
-        <button class="tb-btn tb-start" data-flyout="start" title="Пуск">${Icons.get('start', 26)}</button>
-        <button class="tb-btn tb-sys tb-search" data-flyout="start" title="Поиск">${Icons.ui('search', 20)}</button>
+        <button class="tb-btn tb-start" data-flyout="start" title="Пуск">${Icons.get('start', 28)}</button>
+        <button class="tb-btn tb-sys tb-search" data-flyout="start" title="Поиск">${Icons.ui('search', 18)}<span class="tb-search-t">Поиск</span></button>
         <button class="tb-btn tb-sys tb-tv" title="Представление задач">${Icons.ui('taskview', 21)}</button>
         <div class="tb-apps" style="display:flex;gap:3px"></div>
       </div>

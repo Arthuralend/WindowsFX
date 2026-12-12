@@ -1,4 +1,4 @@
-/* Monomach.ru — «Режим эффективной работы».
+/* WindowsFX — рабочая среда.
    Сервер: регистрация и вход, личный диск пользователя, сохранение профиля, мост рабочего стола,
    панель администратора. Запуск: node index.js (Node.js 22+). Настройки — переменные окружения (см. README). */
 'use strict';
@@ -24,10 +24,10 @@ const CFG = {
   quota: +(env.DEFAULT_QUOTA_MB || 1024) * 1024 * 1024,
   secureCookies: env.SECURE_COOKIES ? env.SECURE_COOKIES === '1' : null,   // null = по X-Forwarded-Proto
   trustProxy: env.TRUST_PROXY !== '0',
-  siteName: env.SITE_NAME || 'Monomach',
+  siteName: env.SITE_NAME || 'WindowsFX',
   version: require(path.join(ROOT, 'package.json')).version,
   sessionDays: 30,
-  // Monomach для Mac: один пользователь, вход по секретному ключу программы, диск D: — домашняя папка Mac
+  // WindowsFX для Mac: один пользователь, вход по секретному ключу программы, диск D: — домашняя папка Mac
   local: env.LOCAL_MODE === '1',
   localToken: env.LOCAL_TOKEN || '',
   localHome: env.LOCAL_HOME || os.homedir(),
@@ -339,12 +339,12 @@ function osIndex(rdpSession) {
   return html;
 }
 
-// Названия в текстах рабочего стола: WindowsFX → Monomach (служебная папка .WindowsFX не меняется)
+// Тексты рабочего стола, написанные для Android, — для сайта; название — из SITE_NAME (по умолчанию WindowsFX)
 const BRAND = [
-  ['WindowsFX и Android', 'Monomach'],
-  ['WindowsFX для Android', 'Monomach — режим эффективной работы'],
-  ['Это рабочий стол в стиле Windows для Android.', 'Это ваш рабочий стол Monomach в браузере.'],
-  ['рабочий стол для Android', 'режим эффективной работы'],
+  ['WindowsFX и Android', 'WindowsFX'],
+  ['WindowsFX для Android', 'WindowsFX — рабочая среда'],
+  ['Это рабочий стол в стиле Windows для Android.', 'Это ваш рабочий стол WindowsFX в браузере.'],
+  ['рабочий стол для Android', 'рабочая среда'],
   ['Диск D: — это память вашего устройства, а Документы, Загрузки и Изображения — настоящие папки телефона или планшета.', 'Диск D: — ваш личный диск на сервере: Документы, Загрузки и Изображения хранятся на нём и доступны с любого компьютера.'],
 ];
 const branded = new Map();
@@ -394,7 +394,7 @@ async function route(req, res) {
   if (p === '/favicon.ico') return sendFile(req, res, path.join(CFG.pub, 'icon.svg'), { type: 'image/svg+xml' });
 
   if (CFG.local) {
-    // вход из программы Monomach для Mac: /auth?t=<ключ> ставит cookie и открывает рабочий стол
+    // вход из программы WindowsFX для Mac: /auth?t=<ключ> ставит cookie и открывает рабочий стол
     if (p === '/auth') {
       if (url.searchParams.get('t') !== CFG.localToken) return send(res, 403, 'forbidden');
       res.writeHead(302, { Location: '/', 'Set-Cookie': `mm_l=${CFG.localToken}; Path=/; HttpOnly; SameSite=Strict`, 'Cache-Control': 'no-store' });
@@ -418,7 +418,7 @@ async function route(req, res) {
       const via = u.session && u.session !== 'local' ? (db.prepare('SELECT via FROM sessions WHERE token=?').get(u.session) || {}).via : null;
       return send(res, 200, osIndex(via === 'rdp'), 'text/html; charset=utf-8');
     }
-    if (CFG.local) return send(res, 403, 'Откройте рабочий стол через программу Monomach.');
+    if (CFG.local) return send(res, 403, 'Откройте рабочий стол через программу WindowsFX.');
     if (p !== '/' && u) { res.writeHead(302, { Location: '/' }); return res.end(); }
     return sendFile(req, res, path.join(CFG.pub, 'login.html'));
   }
@@ -441,7 +441,7 @@ const server = http.createServer((req, res) => {
   route(req, res).catch(e => { console.error(e); if (!res.headersSent) json(res, 500, { error: 'Внутренняя ошибка сервера' }); else res.end(); });
 });
 server.requestTimeout = 0;
-// Mac: если программа Monomach закрылась аварийно, сервер не остаётся висеть в фоне
+// Mac: если программа WindowsFX закрылась аварийно, сервер не остаётся висеть в фоне
 const PARENT = process.ppid;
 if (CFG.local && PARENT !== 1) setInterval(() => { if (process.ppid !== PARENT) process.exit(0); }, 2000).unref();
 server.listen(CFG.port, CFG.host, () => console.log(`[monomach] ${CFG.siteName} ${CFG.version}: http://${CFG.host}:${CFG.port}  данные: ${CFG.dataDir}`));

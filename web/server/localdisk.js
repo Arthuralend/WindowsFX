@@ -1,4 +1,4 @@
-/* Monomach: личный диск пользователя на сервере (папка data/users/<id>/disk) с лимитом места */
+/* WindowsFX: личный диск пользователя на сервере (папка data/users/<id>/disk) с лимитом места */
 'use strict';
 const fsp = require('fs/promises');
 const fs = require('fs');

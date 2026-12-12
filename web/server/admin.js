@@ -1,4 +1,4 @@
-/* Monomach: API панели администратора (/api/admin/…) */
+/* WindowsFX: API панели администратора (/api/admin/…) */
 'use strict';
 const fs = require('fs');
 const fsp = require('fs/promises');

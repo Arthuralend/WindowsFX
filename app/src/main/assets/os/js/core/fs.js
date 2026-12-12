@@ -3,9 +3,11 @@
 
 const FS = (() => {
   const USER = 'C:/Пользователи/Пользователь';
+  const DESKTOP = 'Рабочая среда';
   const P = {
     home: USER,
-    desktop: USER + '/Рабочий стол',
+    // Рабочий стол WindowsFX — отдельная чистая папка «Рабочая среда» в Документах (на всех платформах)
+    desktop: USER + '/Документы/Рабочая среда',
     docs: USER + '/Документы',
     downloads: USER + '/Загрузки',
     pictures: USER + '/Изображения',
@@ -62,26 +64,9 @@ const FS = (() => {
         }, { sys: 1 }),
         'Пользователи': D({
           'Пользователь': D({
-            'Рабочий стол': D({
-              'Этот компьютер.lnk': lnk('explorer', { path: 'thispc://' }),
-              'Браузер.lnk': lnk('browser'),
-              'Папка Документы.lnk': lnk('explorer', { path: P.docs }),
-              'Документы.lnk': lnk('lexicon'),
-              'Таблицы.lnk': lnk('tabs'),
-              'Photostore.lnk': lnk('photostore'),
-              'WinArchivator.lnk': lnk('winarch'),
-              'Видеоплеер.lnk': lnk('fxplayer'),
-              'Фотографии.lnk': lnk('photos'),
-              'Просмотр PDF.lnk': lnk('pdf'),
-              'Параметры.lnk': lnk('settings'),
-              'Терминал.lnk': lnk('terminal'),
-              'Paint.lnk': lnk('paint'),
-              'Сапёр.lnk': lnk('minesweeper'),
-              'DOOM.lnk': lnk('doom'),
-              'Ассистент.lnk': lnk('assistant'),
-              'Прочти меня.txt': F(README),
-            }),
             'Документы': D({
+              'Рабочая среда': D(),
+              'Прочти меня.txt': F(README),
               'Добро пожаловать.txt': F('Добро пожаловать в WindowsFX!\n\nЭто рабочий стол в стиле Windows для Android.\nДиск D: — это память вашего устройства, а Документы, Загрузки и Изображения — настоящие папки телефона или планшета.\n\nПопробуйте:\n • перетаскивать окна к краям экрана — они прилипнут;\n • навести курсор на кнопку «Развернуть» — появятся макеты прикрепления;\n • щёлкнуть правой кнопкой мыши по рабочему столу;\n • спросить что-нибудь у Ассистента.\n'),
               'Список дел.txt': F('☐ Настроить обои и цвет акцента\n☐ Нарисовать что-нибудь в Paint\n☐ Сыграть в Сапёра на уровне «Профессионал»\n☐ Добавить события в Календарь\n☑ Запустить WindowsFX\n'),
               'Проекты': D({
@@ -116,9 +101,10 @@ const FS = (() => {
         // Сайт: рабочий стол и папки пользователя — на личном диске сервера; C: — небольшой системный диск профиля
         DRIVES['C:'] = { label: 'Система', total: 20 * 1048576, base: 0 };
         const F = DEV[D0].folders || { desktop: 'Рабочий стол', docs: 'Документы', downloads: 'Загрузки', pictures: 'Изображения', music: 'Музыка', videos: 'Видео' };
-        Object.assign(P, { desktop: D0 + '/' + F.desktop, docs: D0 + '/' + F.docs, downloads: D0 + '/' + F.downloads, pictures: D0 + '/' + F.pictures, music: D0 + '/' + F.music, videos: D0 + '/' + F.videos, camera: D0 + '/' + F.pictures });
+        Object.assign(P, { docs: D0 + '/' + F.docs, downloads: D0 + '/' + F.downloads, pictures: D0 + '/' + F.pictures, music: D0 + '/' + F.music, videos: D0 + '/' + F.videos, camera: D0 + '/' + F.pictures });
       } else
       Object.assign(P, { docs: D0 + '/Documents', downloads: D0 + '/Download', pictures: D0 + '/Pictures', music: D0 + '/Music', videos: D0 + '/Movies', camera: D0 + '/DCIM' });
+      P.desktop = P.docs + '/' + DESKTOP;   // Android, сайт и Mac — «Рабочая среда» в их папке Документов
       FOLDER_ICONS = { [P.desktop]: 'folder-desktop', [P.docs]: 'folder-docs', [P.downloads]: 'folder-downloads', [P.pictures]: 'folder-images', [P.music]: 'folder-music', [P.videos]: 'folder-video', [P.camera]: 'folder-images' };
       if (FX.tryCall('hasAccess')) ensureDevFolders();
     }
@@ -134,47 +120,8 @@ const FS = (() => {
         save();
       }
     }
-    migrateDesktop();
-    if (FX.web && isDev(P.desktop) && !Object.values(DEV).some(d => d.mac)) seedWebDesktop();
-  }
-
-  /** Сайт: при первом входе ярлыки и «Прочти меня» переносятся на рабочий стол личного диска */
-  function seedWebDesktop() {
-    try {
-      const np = toNative(P.desktop);
-      if (Persist.get('web.desktopSeeded', false)) return;
-      Persist.set('web.desktopSeeded', true);
-      devInvalidate(np);
-      if (!devStat(np)) FX.call('mkdir', np);
-      else if ((FX.call('list', np) || []).length) return;
-      const parts = split(USER + '/Рабочий стол');
-      let d = root[parts[0]];
-      for (const k of parts.slice(1)) d = d && d.c && d.c[k];
-      if (!d || !d.c) return;
-      for (const [n, node] of Object.entries(d.c)) if (node.t === 'f' && typeof node.c === 'string' && !node.c.startsWith('data:')) FX.call('writeText', np + '/' + n, node.c);
-      devInvalidate(np);
-    } catch (e) { console.warn('desktop seed', e); }
-  }
-
-  /** 0.4: Prism → Photostore, новые ярлыки WinArchivator и Видеоплеер (один раз) */
-  function migrateDesktop() {
-    try {
-      const parts = split(P.desktop);
-      let d = root[parts[0]];
-      for (const k of parts.slice(1)) d = d && d.c && d.c[k];
-      if (!d || !d.c) return;
-      let ch = false;
-      if (d.c['Prism.lnk']) { d.c['Photostore.lnk'] = d.c['Prism.lnk']; d.c['Photostore.lnk'].c = JSON.stringify({ app: 'photostore' }); delete d.c['Prism.lnk']; ch = true; }
-      const done = Persist.get('fxmig', []);
-      const add = { 'WinArchivator.lnk': 'winarch', 'Видеоплеер.lnk': 'fxplayer' };
-      for (const [n, app] of Object.entries(add)) {
-        if (done.includes(app)) continue;
-        if (!d.c[n]) { d.c[n] = F(JSON.stringify({ app })); ch = true; }
-        done.push(app);
-      }
-      Persist.set('fxmig', done);
-      if (ch) save();
-    } catch (e) { console.warn('desktop migration', e); }
+    // Рабочая среда — пустая папка; ярлыки старого рабочего стола туда не переносятся
+    if (!isDev(P.desktop) && !get(P.desktop)) { try { mkdirp(P.desktop); } catch {} }
   }
 
   const save = debounce(() => {
@@ -340,7 +287,8 @@ const FS = (() => {
     }
   }
   function ensureDevFolders() {
-    for (const p of [P.desktop, P.docs, P.downloads, P.pictures, P.music, P.videos]) {
+    // сначала Документы, потом Рабочая среда внутри них
+    for (const p of [P.docs, P.desktop, P.downloads, P.pictures, P.music, P.videos]) {
       if (!isDev(p)) continue;
       try { if (!devStat(toNative(p))) FX.call('mkdir', toNative(p)); } catch {}
     }

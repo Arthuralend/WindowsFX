@@ -1,4 +1,4 @@
-/* Monomach: Google Диск через Google Drive API v3 (вход через Google, OAuth 2.0).
+/* WindowsFX: Google Диск через Google Drive API v3 (вход через Google, OAuth 2.0).
    Пути относительные, как у LocalDisk; файлы Google Документов/Таблиц/Презентаций
    показываются как .docx/.xlsx/.pptx (экспорт при открытии). */
 'use strict';

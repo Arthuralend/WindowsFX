@@ -1,0 +1,136 @@
+/* ===== WindowsFX: оформление в духе Windows 11 =====
+   Подключается последним и задаёт облик оболочки: панель задач во всю ширину,
+   меню «Пуск» и всплывающие панели со скруглением 8 px, «слюдяные» поверхности,
+   шрифт Segoe UI Variable, тонкие рамки и зелёный акцент WindowsFX. */
+
+/* --- Типографика --- */
+.st-h1, .rm-title, .tg-head h1, .fx-access h2, .ph2-info h3, .br-page h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.st-h1 { font-size: 1.95rem; }
+.sm-section-head { font-weight: 600; font-size: 1rem; }
+
+/* --- Панель задач: во всю ширину, «слюда», тонкая линия сверху --- */
+#taskbar {
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+}
+html[data-theme="dark"] #taskbar { background: rgba(28, 33, 30, .86); }
+html[data-theme="light"] #taskbar { background: rgba(243, 239, 230, .86); }
+html.no-transparency #taskbar { background: var(--surface); }
+.tb-btn { width: 40px; height: 40px; border-radius: 4px; }
+.tb-center { gap: 4px; }
+.tb-btn:hover { background: var(--hover); }
+html[data-theme="light"] .tb-btn:hover, html[data-theme="light"] .tb-btn.active { background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 1px var(--line); }
+html[data-theme="dark"] .tb-btn.active { background: rgba(255, 255, 255, .08); }
+/* Индикатор запущенного приложения — короткая серая черта, у активного — длинная акцентная */
+.tb-btn.running::after { bottom: 1px; width: 6px; height: 3px; border-radius: 2px; background: var(--fg-3); }
+.tb-btn.active::after { width: 16px; background: var(--accent-text); }
+.tb-start:hover .icon { transform: scale(1.04); }
+/* Поле поиска — «таблетка», как в Windows 11 */
+.tb-search { width: auto; padding: 0 16px 0 12px; gap: 10px; display: flex; align-items: center; border-radius: 20px; height: 34px; margin: 0 4px;
+  background: var(--input); box-shadow: 0 0 0 1px var(--input-border); color: var(--fg-2); }
+.tb-search:hover { background: var(--card-hover) !important; }
+.tb-search-t { font-size: .9rem; min-width: 120px; text-align: left; }
+@media (max-width: 900px) { .tb-search-t { display: none; } .tb-search { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 4px; background: transparent; box-shadow: none; margin: 0; } }
+.tb-chip, .tb-tray, .tb-clock, .tb-lang { border-radius: 4px; height: 40px; }
+.tb-ck { font-size: .8rem; line-height: 1.3; }
+.tb-show-desktop { width: 6px; height: 48px; margin-left: 6px; border-left: 1px solid var(--line-2); }
+
+/* --- Всплывающие панели: «Пуск», быстрые настройки, уведомления, виджеты --- */
+#start-menu, #quick-settings, #widgets-panel, .nc-card {
+  border-radius: 8px;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--line-2);
+}
+#notif-center { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nc-card { backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.flyout { transform: translateY(40px); }
+
+/* «Пуск» */
+.sm-search { padding: 24px 32px 8px; }
+.sm-search-box {
+  height: 36px; border-radius: 18px !important;
+  background: var(--input); border: 1px solid var(--input-border) !important;
+  border-bottom: 2px solid var(--accent-text) !important;
+}
+.sm-search-box:focus-within { background: var(--surface-2); }
+.sm-body { padding: 16px 32px 8px; }
+.sm-section-head { margin: 4px 22px 12px; }
+.sm-section-head .btn { height: 24px; padding: 0 8px; border-radius: 4px; font-size: .8rem; font-weight: 500;
+  background: var(--card); border: 1px solid var(--line); }
+.sm-section-head .btn:hover { background: var(--card-hover); }
+.sm-grid { grid-template-columns: repeat(6, 1fr); gap: 2px 4px; margin: 0 8px 24px; }
+.sm-app { padding: 12px 2px 8px; gap: 8px; border-radius: 4px; font-size: .78rem; }
+.sm-rec { margin: 0 8px; gap: 4px 16px; }
+.sm-tip { margin: 0 22px; padding: 0; color: var(--fg-3); }
+.sm-rec-item, .sm-row { border-radius: 4px; }
+.sm-footer {
+  height: 64px; padding: 0 52px;
+  background: rgba(0, 0, 0, .1) !important;
+  border-top: 1px solid var(--line);
+}
+html[data-theme="light"] .sm-footer { background: rgba(23, 33, 27, .035) !important; }
+.sm-user { border-radius: 4px; }
+.sm-power { width: 40px; height: 40px; border-radius: 4px; }
+@media (max-width: 700px) { .sm-search, .sm-body { padding-left: 14px; padding-right: 14px; } .sm-grid { grid-template-columns: repeat(4, 1fr); } .sm-footer { padding: 0 20px; } }
+
+/* Быстрые настройки */
+.qs-btn { border-radius: 4px; height: 48px; }
+.qs-foot { background: rgba(0, 0, 0, .1); }
+html[data-theme="light"] .qs-foot { background: rgba(23, 33, 27, .035); }
+
+/* --- Окна: скругление 8 px, тонкая рамка, крупная мягкая тень --- */
+.win { border-radius: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, .22), 0 0 0 1px var(--line-2); }
+.win.active { box-shadow: var(--shadow-lg), 0 0 0 1px var(--line-2); }
+.win-titlebar { border-radius: 8px 8px 0 0; }
+.win-controls .wc:last-child { border-top-right-radius: 8px; }
+.win.snapped { border-radius: 8px; }
+html.accent-titlebars .win.active .win-titlebar { background: var(--accent); color: var(--accent-fg); }
+
+/* --- Кнопки и поля ввода в стиле Fluent --- */
+.btn { border-radius: 4px; font-weight: 400; }
+.btn:not(.primary):not(.danger):not(.subtle) { box-shadow: inset 0 -1px 0 var(--line); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .2); }
+.btn.primary:hover { filter: brightness(1.08); }
+html[data-theme="dark"] .btn:not(.primary):not(.danger):not(.subtle) { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .09); }
+.input { border-radius: 4px; border-bottom: 1px solid var(--fg-3); }
+.input:focus { border-bottom: 2px solid var(--accent-text); background: var(--surface-2); box-shadow: none; }
+
+/* Переключатели — как в Windows 11 */
+.toggle .track { width: 40px; height: 20px; border-radius: 10px; border: 1px solid var(--fg-2); background: transparent; }
+.toggle .track::after { top: 3px; left: 3px; width: 12px; height: 12px; background: var(--fg-2); box-shadow: none; }
+.toggle:hover .track::after { width: 14px; height: 14px; top: 2px; }
+.toggle input:checked + .track { background: var(--accent); border-color: var(--accent); }
+.toggle input:checked + .track::after { transform: translateX(20px); background: #fff; }
+.toggle:hover input:checked + .track::after { transform: translateX(18px); }
+
+/* --- Параметры: навигация с акцентной чертой слева --- */
+.st-navitem { border-radius: 4px; position: relative; }
+.st-navitem.on { background: var(--hover); }
+.st-navitem.on::before { display: block; content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: var(--accent-text); }
+.st-row, .st-card { border-radius: 4px; }
+
+/* --- Контекстное меню Windows 11 --- */
+.ctx-menu { border-radius: 8px; padding: 4px; background: var(--glass-strong); box-shadow: var(--shadow), 0 0 0 1px var(--line-2); }
+.ctx-item { border-radius: 4px; }
+.ctx-bar { display: flex; justify-content: space-around; gap: 2px; padding: 2px 2px 4px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.ctx-bar-btn { width: 36px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent; color: var(--fg); }
+.ctx-bar-btn:hover { background: var(--hover); }
+.ctx-bar-btn:active { background: var(--press); }
+.ctx-bar-btn.disabled { opacity: .35; pointer-events: none; }
+.toast { border-radius: 8px; }
+.dlg { border-radius: 8px; }
+
+/* --- Выделение текста --- */
+::selection { background: rgba(var(--accent-rgb), .35); }
+
+/* --- Подписи значков на светлых обоях --- */
+html.wp-light .dicon .dlabel { color: var(--fx-ink); text-shadow: 0 0 6px rgba(246, 241, 230, .95), 0 0 2px rgba(246, 241, 230, .95); }
+html.wp-light .dicon:hover { background: rgba(23, 33, 27, .07); }
+html.wp-light .dicon .icon { filter: drop-shadow(0 2px 4px rgba(30, 40, 30, .2)); }
