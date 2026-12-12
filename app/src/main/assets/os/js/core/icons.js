@@ -265,6 +265,9 @@ const Icons = (() => {
   };
 
   function ui(name, size = 16, extra = '') {
+    // системные значки — Fluent UI System Icons (как в интерфейсе Windows 11), свои — для остальных
+    const F = typeof FluentIcons !== 'undefined' && FluentIcons[name];
+    if (F) return `<svg class="glyph fluent ${extra}" viewBox="0 0 20 20" width="${size}" height="${size}" fill="currentColor" aria-hidden="true">${F}</svg>`;
     return `<svg class="glyph ${extra}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${G[name] || G.info}</svg>`;
   }
 

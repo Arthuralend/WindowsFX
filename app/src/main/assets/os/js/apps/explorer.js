@@ -269,9 +269,9 @@ function openExplorer(args = {}) {
   function subfolderMenu(p) {
     let list = [];
     try {
-      list = p === 'thispc://' ? FS.drives().map(d => ({ label: `${d.label} (${d.letter})`, icon: 'drive', action: () => go(d.letter) }))
+      list = p === 'thispc://' ? FS.drives().map(d => ({ label: `${d.label} (${d.letter})`, icon: 'app:drive', action: () => go(d.letter) }))
         : FS.list(p).filter(i => i.isDir).sort((a, c) => a.name.localeCompare(c.name, 'ru', { numeric: true }))
-          .slice(0, 60).map(i => ({ label: i.name, icon: FS.typeOf(i.path, i.node).icon, checked: path.toLowerCase().startsWith(i.path.toLowerCase()), action: () => go(i.path) }));
+          .slice(0, 60).map(i => ({ label: i.name, icon: 'app:' + FS.typeOf(i.path, i.node).icon, checked: path.toLowerCase().startsWith(i.path.toLowerCase()), action: () => go(i.path) }));
     } catch {}
     return list.length ? list : [{ label: 'Нет вложенных папок', disabled: true }];
   }

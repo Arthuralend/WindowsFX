@@ -56,3 +56,4 @@ WordCraft, GridCraft, PhotoCraft — MIT OR Apache-2.0 (изменённые в�
 7-Zip (WinArchivator) — © Игорь Павлов, GNU LGPL 2.1 + ограничение unRAR; сборка 7z-wasm, исправлено чтение имён CP866.
 libVLC (Видеоплеер) — VideoLAN, GNU LGPL 2.1.
 pdf.js — Apache-2.0. js-dos — GPL-2.0. mobile-drag-drop — MIT.
+Системные значки интерфейса — [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) © Microsoft, MIT (`app/src/main/assets/os/js/core/fluent-icons.js`, текст лицензии рядом).
