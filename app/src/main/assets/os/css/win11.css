@@ -134,3 +134,6 @@ html[data-theme="dark"] .btn:not(.primary):not(.danger):not(.subtle) { backgroun
 html.wp-light .dicon .dlabel { color: var(--fx-ink); text-shadow: 0 0 6px rgba(246, 241, 230, .95), 0 0 2px rgba(246, 241, 230, .95); }
 html.wp-light .dicon:hover { background: rgba(23, 33, 27, .07); }
 html.wp-light .dicon .icon { filter: drop-shadow(0 2px 4px rgba(30, 40, 30, .2)); }
+
+/* --- Значки Fluent: светлый и тёмный вариант --- */
+html:not([data-theme="dark"]) .icon .ic-d, html[data-theme="dark"] .icon .ic-l { display: none; }
